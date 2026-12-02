@@ -1,0 +1,6 @@
+== EVIDENCIA E2b · alumno=E026 · repo=juanmi2109/reservasalud · rama=main · commit=cd6b524 · hora=2026-12-02T20:14:43Z
+== QUÉ DEMUESTRA: Ruleset activo en el repositorio
+== ORDEN: gh api repos/juanmi2109/reservasalud/rulesets
+
+[{"id":28508483,"name":"main protegida","target":"branch","source_type":"Repository","source":"juanmi2109/reservasalud","enforcement":"active","node_id":"RRS_lACqUmVwb3NpdG9yec5YMlAGzgGzAUM","_links":{"self":{"href":"https://api.github.com/repos/juanmi2109/reservasalud/rulesets/28508483"},"html":{"href":"https://github.com/juanmi2109/reservasalud/rules/28508483"}},"created_at":"2026-12-01T20:43:46.152+01:00","updated_at":"2026-12-01T20:43:46.190+01:00"}]
+== CÓDIGO DE SALIDA: 0

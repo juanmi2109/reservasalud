@@ -1,0 +1,7 @@
+# Índice de evidencias · Lab 2 · E026
+
+| ID | Qué demuestra | Archivo | Commit | Enlace (PR, ejecución del pipeline o Release) |
+|---|---|---|---|---|
+| E1 | Versiones del equipo | [E1_20261202T200343Z.txt](E1_20261202T200343Z.txt) | `cd6b524` |  |
+| E2 | Push directo a main rechazado por el ruleset | [E2_20261202T200357Z.txt](E2_20261202T200357Z.txt) | `7bb03a9` |  |
+| E2b | Ruleset activo en el repositorio | [E2b_20261202T201443Z.txt](E2b_20261202T201443Z.txt) | `cd6b524` |  |
