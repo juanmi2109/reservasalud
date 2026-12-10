@@ -6,3 +6,5 @@
 | E2 | Push directo a main rechazado por el ruleset | [E2_20261202T200357Z.txt](E2_20261202T200357Z.txt) | `7bb03a9` | https://github.com/juanmi2109/reservasalud/pull/6 |
 | E2b | Ruleset activo en el repositorio | [E2b_20261202T201443Z.txt](E2b_20261202T201443Z.txt) | `cd6b524` | https://github.com/juanmi2109/reservasalud/pull/6 |
 | E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261209T165354Z.txt](E3_20261209T165354Z.txt) | `714dd3e` | https://github.com/juanmi2109/reservasalud/pull/8 |
+| E4 | Línea base de SonarQube Cloud en main | [E4_20261210T173311Z.txt](E4_20261210T173311Z.txt) | `972dd99` | https://github.com/juanmi2109/reservasalud/pull/9 |
+| E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261210T183736Z.txt](E5_20261210T183736Z.txt) | `972dd99` | https://github.com/juanmi2109/reservasalud/pull/9 |
