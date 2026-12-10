@@ -1,0 +1,6 @@
+== EVIDENCIA E4 · alumno=E026 · repo=juanmi2109/reservasalud · rama=main · commit=972dd99 · hora=2026-12-10T17:33:11Z
+== QUÉ DEMUESTRA: Línea base de SonarQube Cloud en main
+== ORDEN: curl -s https://sonarcloud.io/api/measures/component?component=juanmi2109_reservasalud&metricKeys=ncloc,sqale_index,sqale_debt_ratio,sqale_rating,vulnerabilities,security_hotspots,duplicated_lines_density
+
+{"component":{"id":"AaJg9jh6kd_fq4yIsaw9","key":"juanmi2109_reservasalud","name":"reservasalud","qualifier":"TRK","measures":[{"metric":"duplicated_lines_density","value":"0.0","bestValue":true},{"metric":"ncloc","value":"431"},{"metric":"vulnerabilities","value":"7","bestValue":false},{"metric":"sqale_debt_ratio","value":"0.3","bestValue":false},{"metric":"security_hotspots","value":"0","bestValue":true},{"metric":"sqale_index","value":"36","bestValue":false},{"metric":"sqale_rating","value":"1.0","bestValue":true}]}}
+== CÓDIGO DE SALIDA: 0

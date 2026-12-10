@@ -142,7 +142,134 @@ que no podemos probar reservar() de forma aislada fácilmente, porque está dire
 
 ### Parte C — Diagnóstico de calidad
 
-Pendiente
+#### C.1 — Línea base de SonarQube Cloud
+
+Proyecto: `juanmi2109_reservasalud`.
+
+Se ha realizado el análisis automático de la rama `main` sin modificar el código original.
+
+| Métrica | Valor |
+|---|---:|
+| Líneas de código | 431 |
+| Maintainability Rating | A |
+| Maintainability Issues (Summary) | 0 |
+| Reliability Issues | 18 |
+| Security Issues | 7 |
+| Security Hotspots | 0 |
+| Deuda técnica | 36 minutos |
+| Ratio de deuda técnica | 0,3 % |
+| Duplicación | 0,0 % |
+| Quality Gate | Not computed |
+
+[Evidencia E4 — Línea base de SonarQube Cloud](evidencias/lab2/E4_20261210T173311Z.txt)
+
+#### C.2 — Complejidad ciclomática
+
+El análisis con `ruff check src` ha detectado un único problema correspondiente a la regla B904, relacionado con el encadenamiento de excepciones en la línea 79 de `servicio_citas.py`.
+
+Resultados de complejidad ciclomática:
+
+| Método | V(G) |
+|---|---:|
+| `__init__()` | 1 |
+| `crear_tablas()` | 3 |
+| `reservar()` | 13 |
+| `cancelar()` | 5 |
+| `historial()` | 2 |
+| **Total** | **24** |
+
+**Cálculo manual de la complejidad de cancelar():**
+
+- Puntos de decisión: 4.
+- V(G) = 4 + 1 = 5.
+- Resultado de Ruff: 5.
+
+**Umbral de complejidad propuesto:** 10.
+
+#### C.3 — Hotspots y bus factor
+
+| Archivo | Cambios | Suma de V(G) | Cambios × V(G) |
+|---|---:|---:|---:|
+| `src/citas_api/servicio_citas.py` | 10 | 24 | 240 |
+| `src/citas_api/main.py` | 3 | 5 | 15 |
+
+**Hotspot principal:** `servicio_citas.py`.
+
+- Puntuación del hotspot: 240.
+- Diferencia respecto a `main.py`: 225 puntos.
+- Puntuación 16 veces superior a la de `main.py`.
+
+**Distribución de cambios por autor en servicio_citas.py:**
+
+| Autor | Commits | Porcentaje |
+|---|---:|---:|
+| Marta Ruiz | 8 | 80 % |
+| Óscar Lema | 2 | 20 % |
+| Total | 10 | 100 % |
+
+**Riesgo asociado al bus factor:**
+
+[Explicación propia sobre la concentración del conocimiento en una sola persona.]
+
+**Conventional Commits:**
+
+- Commits originales analizados: 15.
+- Commits que cumplen Conventional Commits: 4.
+- Commits que no cumplen el formato: 11.
+- Porcentaje de cumplimiento: 26,67 %.
+
+#### C.4 — Ratio de deuda técnica
+
+Datos obtenidos de SonarQube Cloud:
+
+- Deuda técnica (D): 36 minutos.
+- Líneas de código (L): 431.
+- Coste estimado de desarrollo por línea: 30 minutos.
+
+Cálculo:
+
+`R = D / (L × 30) × 100`
+
+`R = 36 / (431 × 30) × 100`
+
+`R = 36 / 12930 × 100`
+
+`R = 0,2784 %`
+
+- Ratio redondeado: 0,3 %.
+- Ratio de SonarQube Cloud: 0,3 %.
+- Calificación de mantenibilidad: A.
+
+**Interpretación del diagnóstico:**
+
+[Explicación propia sobre por qué una buena calificación de mantenibilidad no garantiza una buena arquitectura.]
+
+[Evidencia E5 — Hotspots, bus factor y complejidad ciclomática](evidencias/lab2/E5_20261210T183736Z.txt)
+
+#### C.5 — Diagnóstico de vulnerabilidad
+
+| Campo | Resultado |
+|---|---|
+| Vulnerabilidad | Inyección SQL |
+| Clasificación | CWE-89 |
+| Archivo afectado | `src/citas_api/servicio_citas.py` |
+| Método afectado | `historial()` |
+| Paquete afectado | citas-api |
+| Versión afectada | 0.9 |
+| Severidad asignada | High |
+| CVE | No aplicable |
+| Aviso de seguridad | Borrador privado en GitHub |
+| Estado de la corrección | Pendiente, Parte E |
+
+**Causa de la vulnerabilidad:** construcción de consultas SQL mediante interpolación directa de los datos de entrada, sin utilizar consultas parametrizadas.
+
+**Impacto potencial:** acceso no autorizado a los historiales de citas de otros pacientes y pérdida de confidencialidad de los datos sanitarios.
+
+**Resultado de la comprobación local:**
+
+[Anotar el resultado real de la prueba de C.5.]
+
+**Medida correctiva prevista:** utilizar consultas SQL parametrizadas y verificar la corrección mediante pruebas de seguridad en la Parte E.
 
 ---
 
