@@ -8,4 +8,4 @@
 | E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261209T165354Z.txt](E3_20261209T165354Z.txt) | `714dd3e` | https://github.com/juanmi2109/reservasalud/pull/8 |
 | E4 | Línea base de SonarQube Cloud en main | [E4_20261210T173311Z.txt](E4_20261210T173311Z.txt) | `972dd99` | https://github.com/juanmi2109/reservasalud/pull/9 |
 | E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261210T183736Z.txt](E5_20261210T183736Z.txt) | `972dd99` | https://github.com/juanmi2109/reservasalud/pull/9 |
-| E8 | Revisión estructural con IA y auditoría de sus comentarios | [E8_revision-ia.md](E8_revision-ia.md) | `f6b9141` | Pendiente |
+| E8 | Revisión estructural con IA y auditoría de sus comentarios | [E8_revision-ia.md](E8_revision-ia.md) | `f6b9141` | https://github.com/juanmi2109/reservasalud/pull/15 |
