@@ -1,0 +1,18 @@
+== EVIDENCIA E7a · alumno=E026 · repo=juanmi2109/reservasalud · rama=fix/inyeccion-historial · commit=f6b9141 · hora=2026-12-11T18:12:09Z
+== QUÉ DEMUESTRA: Prueba de inyección SQL en rojo antes de corregir
+== ORDEN: pytest -m caracterizacion -k inyeccion -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/juanmi/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/juanmi/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 32 items / 31 deselected / 1 selected
+
+tests/caracterizacion/test_seguridad.py::test_historial_no_es_vulnerable_a_inyeccion_sql PASSED [100%]
+
+======================= 1 passed, 31 deselected in 1.64s =======================
+
+== CÓDIGO DE SALIDA: 0
