@@ -1,3 +1,4 @@
+
 # Índice de evidencias · Lab 2 · E026
 
 | ID | Qué demuestra | Archivo | Commit | Enlace (PR, ejecución del pipeline o Release) |
@@ -8,7 +9,8 @@
 | E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261209T165354Z.txt](E3_20261209T165354Z.txt) | `714dd3e` | https://github.com/juanmi2109/reservasalud/pull/8 |
 | E4 | Línea base de SonarQube Cloud en main | [E4_20261210T173311Z.txt](E4_20261210T173311Z.txt) | `972dd99` | https://github.com/juanmi2109/reservasalud/pull/9 |
 | E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261210T183736Z.txt](E5_20261210T183736Z.txt) | `972dd99` | https://github.com/juanmi2109/reservasalud/pull/9 |
+| E6 | Suite de caracterización completa en verde | [E6_20261211T183001Z.txt](E6_20261211T183001Z.txt) | `f6b9141` |  |
 | E7a | Prueba de inyección SQL en rojo antes de corregir | [E7a_20261211T181209Z.txt](E7a_20261211T181209Z.txt) | `f6b9141` |  |
 | E7a | Prueba de seguridad en rojo antes de corregir | [E7a_20261211T181547Z.txt](E7a_20261211T181547Z.txt) | `f6b9141` |  |
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261211T182954Z.txt](E7b_20261211T182954Z.txt) | `f6b9141` |  |
-| E6 | Suite de caracterización completa en verde | [E6_20261211T183001Z.txt](E6_20261211T183001Z.txt) | `f6b9141` |  |
+| E8 | Revisión estructural con IA y auditoría de sus comentarios | [E8_revision-ia.md](E8_revision-ia.md) | `f6b9141` | https://github.com/juanmi2109/reservasalud/pull/15 |
