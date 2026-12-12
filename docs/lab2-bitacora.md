@@ -279,6 +279,153 @@ Pendiente
 
 ## Sesión 3 (Partes G y H)
 
+### Parte G — Refactorización a puertos y adaptadores
+
+#### G.1 a G.6 — Refactorización de la arquitectura
+
+Se ha sustituido el servicio heredado por una arquitectura de puertos y
+adaptadores, separando el dominio, los casos de uso, los adaptadores de
+infraestructura y la API.
+
+| Paso | Commit | Resultado |
+|---|---|---|
+| G.2 | `0db635f` | Modelos, reglas y puertos del dominio |
+| G.3 | `d1b29d9` | Casos de uso |
+| G.4 | `d53b65a` | Adaptadores SQL, SMTP y reloj |
+| G.5 | `f8cca36` | Raíz de composición |
+| G.6 | `5e840b5` | Eliminación del servicio heredado |
+
+Las 32 pruebas de caracterización siguen pasando después de eliminar
+servicio_citas.py.
+
+- [ADR-0001](adr/0001-puertos-y-adaptadores.md)
+- [PR de refactorización #17](https://github.com/juanmi2109/reservasalud/pull/17)
+- [Evidencia E9](evidencias/lab2/E9_20261212T163938Z.txt)
+
+#### G.7 — Pruebas unitarias con dobles
+
+Se han implementado tres dobles de prueba:
+
+| Doble | Tipo | Responsabilidad |
+|---|---|---|
+| RepositorioEnMemoria | Fake | Almacenar citas sin PostgreSQL |
+| NotificadorEspia | Spy | Registrar notificaciones sin SMTP |
+| RelojFijo | Stub | Controlar la fecha y hora |
+
+Se han implementado 13 pruebas unitarias que verifican las reservas,
+la disponibilidad, las cancelaciones, el historial y la traducción
+de errores de dominio a respuestas HTTP.
+
+Se sigue principalmente la escuela clásica o de Detroit, comprobando
+el estado y los resultados de los casos de uso. El espía permite
+verificar los efectos externos de las notificaciones.
+
+**Valores límite de la cancelación:**
+
+| Antelación | Resultado esperado | Resultado obtenido |
+|---|---|---|
+| 24 h y 1 min | Permitida | Correcto |
+| 24 h exactas | Permitida | Correcto |
+| 23 h y 59 min | Rechazada | Correcto |
+
+Exactamente 24 horas permiten cancelar porque la condición de rechazo
+utiliza el operador menor estricto.
+
+#### G.8 — Medición y determinismo
+
+Se han ejecutado cinco veces ambas suites.
+
+| Ejecución | Caracterización (s) | Unitarias (s) |
+|---|---:|---:|
+| 1 | 6,17 | 0,57 |
+| 2 | 4,70 | 0,54 |
+| 3 | 4,31 | 0,45 |
+| 4 | 6,22 | 0,38 |
+| 5 | 5,56 | 0,60 |
+| Media total | 5,392 | 0,508 |
+
+Las cinco ejecuciones de cada suite han terminado correctamente.
+
+**Mediciones obtenidas de los informes JUnit XML:**
+
+| Métrica | Caracterización | Unitarias |
+|---|---:|---:|
+| Número de pruebas | 32 | 13 |
+| Tiempo medio acumulado | 4,797 s | 0,025 s |
+| Tiempo medio por prueba | 149,9 ms | 2,0 ms |
+
+Los tiempos acumulados de los informes JUnit XML no incluyen toda
+la sobrecarga de ejecución de pytest, por lo que son diferentes
+de los tiempos totales mostrados en la consola.
+
+**Estimación para una suite de 400 pruebas:**
+
+Datos:
+
+- N = 400 pruebas.
+- tc = 149,9 ms por prueba de caracterización.
+- tu = 2,0 ms por prueba unitaria.
+- f = 0,9.
+
+Suite completamente de caracterización:
+
+Ttodas = N × tc
+
+Ttodas = 400 × 149,9 = 59960 ms = 59,96 s.
+
+Suite con una pirámide del 90 % de pruebas unitarias:
+
+Tpiramide = f × N × tu + (1 - f) × N × tc
+
+Tpiramide = 360 × 2,0 + 40 × 149,9
+
+Tpiramide = 720 + 5996 = 6716 ms = 6,716 s.
+
+Factor de mejora:
+
+59,96 / 6,716 = 8,93.
+
+Ahorro estimado por ejecución:
+
+59,96 - 6,716 = 53,244 s.
+
+**Comprobación de sentido:**
+
+Si la proporción de pruebas unitarias es cero, ambas fórmulas
+producen el mismo resultado. Si todas las pruebas son unitarias,
+el tiempo estimado es de 0,8 segundos.
+
+El factor obtenido, 8,93, está comprendido entre 1 y 74,95,
+que es el cociente entre los tiempos medios por prueba.
+
+**Interpretación y decisión:**
+
+Una pirámide de pruebas permite reducir considerablemente el tiempo
+de ejecución estimado y obtener retroalimentación más rápida.
+
+Se mantiene la caracterización para verificar la integración real
+y se priorizan las pruebas unitarias para comprobar las reglas
+de negocio de forma aislada.
+
+El requisito RC-3 se ha concretado en un mínimo de 10 pruebas
+unitarias sin Docker, ejecutadas en menos de 2 segundos y con
+un 100 % de éxito.
+
+Este objetivo se ha establecido después de realizar las mediciones.
+La evidencia E10b demuestra que el resultado actual lo satisface:
+13 pruebas superadas en 0,42 segundos sin contenedores en ejecución.
+
+La prueba de las 24 horas es determinista porque utiliza un reloj
+inyectado cuya fecha puede controlarse. El resultado no depende
+de la fecha ni de la hora real del sistema.
+
+**Evidencias:**
+
+- [E10a — Medición de las suites](evidencias/lab2/E10a_20261212T172112Z.txt)
+- [E10b — Pruebas unitarias sin Docker](evidencias/lab2/E10b_20261212T172315Z.txt)
+
+### Parte H — Arquitectura verificable
+
 Pendiente
 
 ## Sesión 4 (Partes I y J)

@@ -38,7 +38,7 @@
 |---|---|---|---|
 | RC-1 | Seguridad · Confidencialidad | 0 vulnerabilidades altas o críticas abiertas más allá del plazo establecido | Semgrep, Trivy y SonarQube Cloud |
 | RC-2 | Mantenibilidad · Modularidad | 0 contratos de arquitectura rotos en main | import-linter |
-| RC-3 | Mantenibilidad · Capacidad para ser probado | [Definir objetivo medible de pruebas sin Docker] | pytest |
+| RC-3 | Mantenibilidad · Capacidad para ser probado | Al menos 10 pruebas unitarias ejecutables sin Docker en menos de 2 segundos y con un 100 % de éxito | pytest |
 | RC-4 | Fiabilidad · Disponibilidad | [Definir SLO para el Lab 5] | Monitorización |
 | RC-5 | Mantenibilidad · Analizabilidad | [Definir umbral de complejidad ciclomática] | Ruff |
 
@@ -107,7 +107,7 @@ Pendiente de completar en el Lab 5.
 | Partición de equivalencia | pytest | Planificado, Parte E |
 | Valores límite | pytest | Planificado, Parte E |
 | Regresión de seguridad | pytest | Planificado, Parte E |
-| Pruebas unitarias con dobles | pytest | Planificado, Parte G |
+| Pruebas unitarias con dobles | pytest | Implementado, Parte G |
 | Contratos de arquitectura | import-linter | Planificado, Parte H |
 | Cobertura | pytest-cov | Pendiente |
 | Mutación | Pendiente | Lab 3 |
@@ -197,7 +197,7 @@ Pendiente de completar en el Lab 5.
 | Conventional Commits originales | 26,67 % | |
 | Hallazgos de Ruff | 1 | |
 | Cobertura | No disponible | |
-| Número de pruebas unitarias | Pendiente de medir | |
+| Número de pruebas unitarias | 13 | E10b |
 | Tiempo de ejecución de pruebas | Pendiente de medir | |
 
 ### Evidencias de referencia
