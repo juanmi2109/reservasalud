@@ -1,4 +1,3 @@
-
 from datetime import timedelta
 
 import pytest
@@ -29,9 +28,7 @@ from tests.caracterizacion.conftest import dia_laborable, solicitud
         "10:07",
     ],
 )
-def test_horario_reserva(
-    cliente, buzon_sms, hora, minuto, estado
-):
+def test_horario_reserva(cliente, buzon_sms, hora, minuto, estado):
     inicio = dia_laborable(hora=hora, minuto=minuto)
 
     r = cliente.post(
@@ -53,14 +50,10 @@ def test_horario_reserva(
     [5, 6],
     ids=["sabado", "domingo"],
 )
-def test_no_permite_reservar_fin_de_semana(
-    cliente, buzon_sms, dia_semana
-):
+def test_no_permite_reservar_fin_de_semana(cliente, buzon_sms, dia_semana):
     d = dia_laborable(dias_vista=14, hora=10)
 
-    inicio = d + timedelta(
-        days=dia_semana - d.weekday()
-    )
+    inicio = d + timedelta(days=dia_semana - d.weekday())
 
     r = cliente.post(
         "/citas",
@@ -85,8 +78,6 @@ def test_cardiologia_ultimo_inicio(cliente, buzon_sms):
     assert r.status_code == 201
 
     # El comportamiento actual permite terminar a las 20:15.
-    assert r.json()["fin"] == (
-        inicio + timedelta(minutes=45)
-    ).isoformat()
+    assert r.json()["fin"] == (inicio + timedelta(minutes=45)).isoformat()
 
     assert len(buzon_sms.mensajes()) == 1

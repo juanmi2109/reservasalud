@@ -1,4 +1,3 @@
-
 from datetime import datetime, timedelta
 
 import pytest
@@ -18,9 +17,7 @@ def test_cardiologia_dura_45_minutos(cliente):
     )
 
     assert r.status_code == 201
-    assert r.json()["fin"] == (
-        inicio + timedelta(minutes=45)
-    ).isoformat()
+    assert r.json()["fin"] == (inicio + timedelta(minutes=45)).isoformat()
     assert r.json()["profesional"] == "Dra. Lucía Ferrer"
 
 
@@ -47,9 +44,7 @@ def test_sin_profesionales_libres(cliente, buzon_sms):
     assert r1.status_code == 201
     assert r2.status_code == 201
     assert r3.status_code == 409
-    assert r3.json() == {
-        "detail": "No hay profesionales libres"
-    }
+    assert r3.json() == {"detail": "No hay profesionales libres"}
     assert len(buzon_sms.mensajes()) == 2
 
 
@@ -64,9 +59,7 @@ def test_normaliza_telefono_con_espacios(cliente, buzon_sms):
     mensajes = buzon_sms.mensajes()
 
     assert len(mensajes) == 1
-    assert mensajes[0]["para"] == (
-        "34600111222@sms.reservasalud.test"
-    )
+    assert mensajes[0]["para"] == ("34600111222@sms.reservasalud.test")
 
 
 def test_texto_exacto_sms_confirmacion(cliente, buzon_sms):
@@ -115,11 +108,7 @@ def test_texto_exacto_sms_confirmacion(cliente, buzon_sms):
             "Fecha no válida",
         ),
         (
-            {
-                "inicio": (
-                    datetime.now() - timedelta(days=7)
-                ).isoformat()
-            },
+            {"inicio": (datetime.now() - timedelta(days=7)).isoformat()},
             "No se puede reservar en el pasado",
         ),
     ],

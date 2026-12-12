@@ -1,4 +1,3 @@
-
 from tests.caracterizacion.conftest import dia_laborable, solicitud
 
 
@@ -22,9 +21,7 @@ def test_cancelar_cita_envia_sms(cliente, buzon_sms):
 
     assert len(mensajes) == 2
     assert mensajes[-1]["asunto"] == "Cita cancelada"
-    assert mensajes[-1]["para"] == (
-        "34600111222@sms.reservasalud.test"
-    )
+    assert mensajes[-1]["para"] == ("34600111222@sms.reservasalud.test")
 
     esperado = (
         f"ReservaSalud: se ha cancelado su cita de "
@@ -46,9 +43,7 @@ def test_cancelar_dos_veces(cliente, buzon_sms):
 
     assert r1.status_code == 204
     assert r2.status_code == 409
-    assert r2.json() == {
-        "detail": "La cita ya estaba cancelada"
-    }
+    assert r2.json() == {"detail": "La cita ya estaba cancelada"}
 
     assert len(buzon_sms.mensajes()) == 2
 
@@ -57,9 +52,7 @@ def test_cancelar_cita_inexistente(cliente, buzon_sms):
     r = cliente.delete("/citas/999999")
 
     assert r.status_code == 404
-    assert r.json() == {
-        "detail": "La cita no existe"
-    }
+    assert r.json() == {"detail": "La cita no existe"}
     assert buzon_sms.mensajes() == []
 
 
@@ -111,9 +104,7 @@ def test_historial_ordenado_y_estados(cliente):
     assert r1.status_code == 201
     assert r2.status_code == 201
 
-    cancelacion = cliente.delete(
-        f"/citas/{r1.json()['id']}"
-    )
+    cancelacion = cliente.delete(f"/citas/{r1.json()['id']}")
 
     assert cancelacion.status_code == 204
 
