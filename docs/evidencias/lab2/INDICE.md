@@ -14,4 +14,4 @@
 | E7a | Prueba de seguridad en rojo antes de corregir | [E7a_20261211T181547Z.txt](E7a_20261211T181547Z.txt) | `f6b9141` | https://github.com/juanmi2109/reservasalud/pull/14 |
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261211T182954Z.txt](E7b_20261211T182954Z.txt) | `f6b9141` | https://github.com/juanmi2109/reservasalud/pull/14 |
 | E8 | Revisión estructural con IA y auditoría de sus comentarios | [E8_revision-ia.md](E8_revision-ia.md) | `f6b9141` | https://github.com/juanmi2109/reservasalud/pull/15 |
-| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261212T163938Z.txt](E9_20261212T163938Z.txt) | `5e840b5` |  |
+| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261212T163938Z.txt](E9_20261212T163938Z.txt) | `5e840b5` | https://github.com/juanmi2109/reservasalud/pull/17 |
