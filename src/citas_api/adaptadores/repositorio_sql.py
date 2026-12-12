@@ -6,7 +6,6 @@ from sqlalchemy import Engine, text
 
 from citas_api.dominio.modelos import Cita, Profesional
 
-
 PROFESIONALES = [
     ("Dra. Lucía Ferrer", "cardiologia"),
     ("Dr. Andrés Molina", "cardiologia"),
