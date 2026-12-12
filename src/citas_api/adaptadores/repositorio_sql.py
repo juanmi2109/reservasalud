@@ -33,13 +33,9 @@ _CITAS_ACTIVAS_DE = text(
     + " ORDER BY c.inicio, c.id"
 )
 
-_CITA_POR_ID = text(
-    _SELECT_CITAS + " WHERE c.id = :v"
-)
+_CITA_POR_ID = text(_SELECT_CITAS + " WHERE c.id = :v")
 
-_HISTORIAL = text(
-    _SELECT_CITAS + " WHERE c.telefono = :v ORDER BY c.inicio"
-)
+_HISTORIAL = text(_SELECT_CITAS + " WHERE c.telefono = :v ORDER BY c.inicio")
 
 
 class RepositorioCitasSQL:
@@ -68,17 +64,12 @@ class RepositorioCitasSQL:
                 )
             )
 
-            n = conn.execute(
-                text("SELECT count(*) FROM profesionales")
-            ).scalar()
+            n = conn.execute(text("SELECT count(*) FROM profesionales")).scalar()
 
             if n == 0:
                 for nombre, esp in PROFESIONALES:
                     conn.execute(
-                        text(
-                            "INSERT INTO profesionales (nombre, especialidad)"
-                            " VALUES (:n, :e)"
-                        ),
+                        text("INSERT INTO profesionales (nombre, especialidad) VALUES (:n, :e)"),
                         {"n": nombre, "e": esp},
                     )
 
@@ -111,10 +102,7 @@ class RepositorioCitasSQL:
                 {"e": especialidad},
             ).all()
 
-        return [
-            Profesional(f.id, f.nombre, f.especialidad)
-            for f in filas
-        ]
+        return [Profesional(f.id, f.nombre, f.especialidad) for f in filas]
 
     def citas_activas_de(self, profesional_id: int) -> list[Cita]:
         with self._engine.connect() as conn:

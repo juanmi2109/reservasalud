@@ -95,6 +95,4 @@ def comprobar_cancelable(cita: Cita, ahora: datetime) -> None:
         raise OperacionNoPermitida("La cita ya ha pasado")
 
     if cita.inicio - ahora < ANTELACION_CANCELAR:
-        raise OperacionNoPermitida(
-            "Solo se puede cancelar con 24 horas de antelación"
-        )
+        raise OperacionNoPermitida("Solo se puede cancelar con 24 horas de antelación")

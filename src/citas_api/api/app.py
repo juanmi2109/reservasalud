@@ -122,10 +122,7 @@ def salud() -> dict:
 
 @rutas.get("/especialidades")
 def especialidades() -> list[dict]:
-    return [
-        {"especialidad": e, "duracion_min": d}
-        for e, d in DURACIONES.items()
-    ]
+    return [{"especialidad": e, "duracion_min": d} for e, d in DURACIONES.items()]
 
 
 @rutas.post("/citas", status_code=201)

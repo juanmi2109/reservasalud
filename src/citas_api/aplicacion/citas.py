@@ -26,22 +26,17 @@ class ReservarCita:
     ) -> Cita:
         ahora = self._reloj.ahora()
 
-        tel, ini, fin = validar_solicitud(
-            paciente, telefono, especialidad, inicio, ahora
-        )
+        tel, ini, fin = validar_solicitud(paciente, telefono, especialidad, inicio, ahora)
 
         for prof in self._repo.profesionales_de(especialidad):
             nueva = Franja(prof.id, ini, fin)
 
             ocupadas = [
-                Franja(prof.id, c.inicio, c.fin)
-                for c in self._repo.citas_activas_de(prof.id)
+                Franja(prof.id, c.inicio, c.fin) for c in self._repo.citas_activas_de(prof.id)
             ]
 
             if not any(solapa(nueva, f) for f in ocupadas):
-                cita = self._repo.guardar(
-                    Cita(None, prof, paciente, tel, especialidad, ini, fin)
-                )
+                cita = self._repo.guardar(Cita(None, prof, paciente, tel, especialidad, ini, fin))
 
                 self._notificador.enviar(
                     tel,
