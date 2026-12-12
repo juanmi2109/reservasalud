@@ -426,7 +426,79 @@ de la fecha ni de la hora real del sistema.
 
 ### Parte H — Arquitectura verificable
 
-Pendiente
+#### H.1 — Contratos de arquitectura
+
+Herramienta utilizada: import-linter 2.17.
+
+Se han definido tres contratos en pyproject.toml.
+
+| Contrato | Resultado inicial |
+|---|---|
+| Arquitectura por capas | KEPT |
+| Independencia del dominio | KEPT |
+| Independencia de los casos de uso | KEPT |
+
+El análisis inicial ha comprobado 24 archivos y 32 dependencias.
+
+Resultado: 3 contratos cumplidos y 0 rotos.
+
+Commit de configuración: `d6e540f`.
+
+#### H.2 — Prueba de fuego
+
+Se han introducido temporalmente dos importaciones prohibidas
+en dominio/modelos.py: smtplib y sqlalchemy.
+
+| Contrato | Prueba de fuego | Tras restaurar |
+|---|---|---|
+| Arquitectura por capas | KEPT | KEPT |
+| Independencia del dominio | BROKEN | KEPT |
+| Independencia de los casos de uso | BROKEN | KEPT |
+| Código de salida | 1 | 0 |
+
+Las importaciones temporales se han eliminado mediante git restore.
+
+**¿Por qué se rompe también el contrato de los casos de uso
+si no se ha modificado aplicacion/?**
+
+Porque aplicacion.citas importa dominio.modelos y este módulo
+importa smtplib y sqlalchemy.
+
+Aunque aplicación no importa directamente estas tecnologías,
+existe una dependencia transitiva a través del dominio.
+
+Import-linter analiza el grafo completo de dependencias y
+detecta estas infracciones indirectas.
+
+**Relación con el requisito RC-2:**
+
+El plan de ACS establece que no debe haber contratos de
+arquitectura rotos en main.
+
+Los tres contratos se cumplen en la rama de trabajo.
+Su cumplimiento en main se verificará después de fusionar el PR.
+
+La integración automática en pre-commit y en el pipeline
+se realizará en la Parte I.
+
+**Evidencias:**
+
+- [E11a — Prueba de fuego](evidencias/lab2/E11a_20261212T182021Z.txt)
+- [E11b — Contratos cumplidos](evidencias/lab2/E11b_20261212T182358Z.txt)
+
+#### H.3 — ADR-0002
+
+Se ha documentado la decisión de convertir la arquitectura
+en contratos ejecutables mediante import-linter.
+
+Se han considerado la revisión manual y la implementación
+de un analizador propio mediante ast.
+
+Se acepta el riesgo de introducir excepciones injustificadas
+mediante ignore_imports, estableciendo que cualquier excepción
+debe documentarse mediante una ADR y someterse a revisión.
+
+- [ADR-0002 — Arquitectura como prueba](adr/0002-arquitectura-como-prueba.md)
 
 ## Sesión 4 (Partes I y J)
 

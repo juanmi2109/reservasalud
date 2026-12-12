@@ -15,5 +15,7 @@
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261211T182954Z.txt](E7b_20261211T182954Z.txt) | `f6b9141` | https://github.com/juanmi2109/reservasalud/pull/14 |
 | E8 | Revisión estructural con IA y auditoría de sus comentarios | [E8_revision-ia.md](E8_revision-ia.md) | `f6b9141` | https://github.com/juanmi2109/reservasalud/pull/15 |
 | E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261212T163938Z.txt](E9_20261212T163938Z.txt) | `5e840b5` | https://github.com/juanmi2109/reservasalud/pull/17 |
-| E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261212T172112Z.txt](E10a_20261212T172112Z.txt) | `3ce6278` |  |
-| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261212T172315Z.txt](E10b_20261212T172315Z.txt) | `3ce6278` |  |
+| E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261212T172112Z.txt](E10a_20261212T172112Z.txt) | `3ce6278` | https://github.com/juanmi2109/reservasalud/pull/18 |
+| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261212T172315Z.txt](E10b_20261212T172315Z.txt) | `3ce6278` | https://github.com/juanmi2109/reservasalud/pull/18 |
+| E11a | Prueba de fuego: dos contratos rotos | [E11a_20261212T182021Z.txt](E11a_20261212T182021Z.txt) | `d6e540f` | https://github.com/juanmi2109/reservasalud/pull/19 |
+| E11b | Tres contratos de arquitectura cumplidos | [E11b_20261212T182358Z.txt](E11b_20261212T182358Z.txt) | `d6e540f` | https://github.com/juanmi2109/reservasalud/pull/19 |
