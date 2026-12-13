@@ -1,0 +1,34 @@
+== EVIDENCIA E14a · alumno=E026 · repo=juanmi2109/reservasalud · rama=test/g1-semgrep · commit=7ff1c65 · hora=2026-12-13T18:30:43Z
+== QUÉ DEMUESTRA: G1: Semgrep bloquea SQL construido con cadenas
+== ORDEN: bash -c gh run view 49145775653 --log-failed | grep sql-construida-con-cadenas; gh run view 49145775653
+
+G1 · SAST (Semgrep)	Analizar con las reglas de Python y las propias del proyecto	2026-12-13T18:17:09.5405536Z    ❯❯❱ semgrep.sql-construida-con-cadenas
+
+X test/g1-semgrep Calidad juanmi2109/reservasalud#22 · 49145775653
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+✓ G1 · SCA (Trivy) in 19s (ID 151180964825)
+✓ G1 · Build, estilo, arquitectura y pruebas in 45s (ID 151180965038)
+X G1 · SAST (Semgrep) in 22s (ID 151180965090)
+  ✓ Set up job
+  ✓ Initialize containers
+  ✓ Descargar el código
+  X Analizar con las reglas de Python y las propias del proyecto
+  ✓ Post Descargar el código
+  ✓ Stop containers
+  ✓ Complete job
+✓ G2 · SonarQube Cloud (Sonar way) in 45s (ID 151181240590)
+
+ANNOTATIONS
+X Process completed with exit code 1.
+G1 · SAST (Semgrep): .github#49
+
+
+ARTIFACTS
+cobertura
+
+To see what failed, try: gh run view 49145775653 --log-failed
+View this run on GitHub: https://github.com/juanmi2109/reservasalud/actions/runs/49145775653
+
+== CÓDIGO DE SALIDA: 0
