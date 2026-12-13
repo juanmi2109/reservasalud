@@ -695,4 +695,4 @@ SonarQube Cloud confirma sobre main:
 
 #### J.2 — Release v1.0.0
 
-Pendiente de publicación.
+Release v1.0.0 publicada con el paquete de evidencias y su suma SHA-256. Evidencia E15 registrada.
