@@ -18,23 +18,33 @@ PROFESIONALES = [
 ]
 
 
-_SELECT_CITAS = (
+_CITAS_ACTIVAS_DE = text(
     "SELECT c.id, c.paciente, c.telefono, c.especialidad,"
     " c.inicio, c.fin, c.estado,"
     " p.id AS pid, p.nombre AS pnombre, p.especialidad AS pesp"
     " FROM citas c"
     " JOIN profesionales p ON p.id = c.profesional_id"
+    " WHERE c.profesional_id = :v AND c.estado = 'activa'"
+    " ORDER BY c.inicio, c.id"
 )
 
-_CITAS_ACTIVAS_DE = text(
-    _SELECT_CITAS
-    + " WHERE c.profesional_id = :v AND c.estado = 'activa'"
-    + " ORDER BY c.inicio, c.id"
+_CITA_POR_ID = text(
+    "SELECT c.id, c.paciente, c.telefono, c.especialidad,"
+    " c.inicio, c.fin, c.estado,"
+    " p.id AS pid, p.nombre AS pnombre, p.especialidad AS pesp"
+    " FROM citas c"
+    " JOIN profesionales p ON p.id = c.profesional_id"
+    " WHERE c.id = :v"
 )
 
-_CITA_POR_ID = text(_SELECT_CITAS + " WHERE c.id = :v")
-
-_HISTORIAL = text(_SELECT_CITAS + " WHERE c.telefono = :v ORDER BY c.inicio")
+_HISTORIAL = text(
+    "SELECT c.id, c.paciente, c.telefono, c.especialidad,"
+    " c.inicio, c.fin, c.estado,"
+    " p.id AS pid, p.nombre AS pnombre, p.especialidad AS pesp"
+    " FROM citas c"
+    " JOIN profesionales p ON p.id = c.profesional_id"
+    " WHERE c.telefono = :v ORDER BY c.inicio"
+)
 
 
 class RepositorioCitasSQL:

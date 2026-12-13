@@ -1,0 +1,15 @@
+== EVIDENCIA E13a · alumno=E026 · repo=juanmi2109/reservasalud · rama=ci/gates-g0-g2 · commit=655d46a · hora=2026-12-13T11:29:33Z
+== QUÉ DEMUESTRA: G1 en rojo: Trivy bloquea cuatro CVE altas de python-multipart
+== ORDEN: bash -c gh run view 49103054535 --log-failed | grep -E 'CVE-|Total:'; gh pr checks 20
+
+G1 · SCA (Trivy)	Buscar vulnerabilidades altas y críticas en las dependencias	2026-12-13T11:19:22.0294993Z Total: 4 (HIGH: 4, CRITICAL: 0)
+G1 · SCA (Trivy)	Buscar vulnerabilidades altas y críticas en las dependencias	2026-12-13T11:19:22.0297560Z │ python-multipart │ CVE-2024-53981 │ HIGH     │ fixed  │ 0.0.17            │ 0.0.18        │ python-multipart: python-multipart has a DoS via deformation │
+G1 · SCA (Trivy)	Buscar vulnerabilidades altas y críticas en las dependencias	2026-12-13T11:19:22.0299837Z │                  │ CVE-2026-24486 │          │        │                   │ 0.0.22        │ python-multipart: Python-Multipart: Arbitrary file write via │
+G1 · SCA (Trivy)	Buscar vulnerabilidades altas y críticas en las dependencias	2026-12-13T11:19:22.0301918Z │                  │ CVE-2026-42561 │          │        │                   │ 0.0.27        │ python-multipart: python-multipart: Denial of Service via    │
+G1 · SCA (Trivy)	Buscar vulnerabilidades altas y críticas en las dependencias	2026-12-13T11:19:22.0304120Z │                  │ CVE-2026-53539 │          │        │                   │ 0.0.30        │ python-multipart: Python-Multipart: Denial of Service via    │
+G1 · SAST (Semgrep)	fail	22s	https://github.com/juanmi2109/reservasalud/actions/runs/49103054535/job/151045338878	
+G1 · SCA (Trivy)	fail	21s	https://github.com/juanmi2109/reservasalud/actions/runs/49103054535/job/151045339097	
+G1 · Build, estilo, arquitectura y pruebas	pass	37s	https://github.com/juanmi2109/reservasalud/actions/runs/49103054535/job/151045339025	
+G2 · SonarQube Cloud (Sonar way)	pass	54s	https://github.com/juanmi2109/reservasalud/actions/runs/49103054535/job/151045530714	
+
+== CÓDIGO DE SALIDA: 1
