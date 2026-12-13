@@ -87,13 +87,12 @@ Tras eliminar la dependencia:
 - Las 45 pruebas automatizadas pasan en 6,19 segundos.
 - El lockfile deja de contener python-multipart.
 - No se modifican las versiones de las demás dependencias.
-- La validación definitiva de Trivy queda pendiente de la
-  siguiente ejecución del pipeline.
+- Trivy supera el análisis posterior a la corrección.
 
 ## Evidencias
 
 - E13a: bloqueo inicial del gate G1.
-- E13b: pendiente de la ejecución posterior a la corrección.
+- E13b: los cuatro controles del pipeline superados.
 - PR: https://github.com/juanmi2109/reservasalud/pull/20
 - Pipeline inicial:
   https://github.com/juanmi2109/reservasalud/actions/runs/49103054535
