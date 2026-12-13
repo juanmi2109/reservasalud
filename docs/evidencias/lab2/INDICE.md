@@ -20,4 +20,9 @@
 | E11a | Prueba de fuego: dos contratos rotos | [E11a_20261212T182021Z.txt](E11a_20261212T182021Z.txt) | `d6e540f` | https://github.com/juanmi2109/reservasalud/pull/19 |
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261212T182358Z.txt](E11b_20261212T182358Z.txt) | `d6e540f` | https://github.com/juanmi2109/reservasalud/pull/19 |
 | E13a | G1 en rojo: Trivy bloquea cuatro CVE altas de python-multipart | [E13a_20261213T112933Z.txt](E13a_20261213T112933Z.txt) | `655d46a` | https://github.com/juanmi2109/reservasalud/actions/runs/49103054535 |
-| E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261213T114556Z.txt](E13b_20261213T114556Z.txt) | `300a734` |  |
+| E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261213T114556Z.txt](E13b_20261213T114556Z.txt) | `300a734` | https://github.com/juanmi2109/reservasalud/actions/runs/49105386704 |
+| E12a | G0: Gitleaks bloquea un secreto | [E12a_20261213T174002Z.txt](E12a_20261213T174002Z.txt) | `b2fcbcc` |  |
+| E12b | G0: import-linter bloquea un import prohibido | [E12b_20261213T174209Z.txt](E12b_20261213T174209Z.txt) | `b2fcbcc` |  |
+| E14a | G1: Semgrep bloquea SQL construido con cadenas | [E14a_20261213T183043Z.txt](E14a_20261213T183043Z.txt) | `7ff1c65` | https://github.com/juanmi2109/reservasalud/actions/runs/49145775653 |
+| E14b | G3: la fusion sin aprobacion se rechaza | [E14b_20261213T183244Z.txt](E14b_20261213T183244Z.txt) | `74d8f15` | https://github.com/juanmi2109/reservasalud/pull/23 |
+| E14c | G3: estado del PR sin aprobacion | [E14c_20261213T183244Z.txt](E14c_20261213T183244Z.txt) | `74d8f15` | https://github.com/juanmi2109/reservasalud/pull/23 |

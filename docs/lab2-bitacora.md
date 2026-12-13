@@ -259,7 +259,7 @@ Cálculo:
 | Severidad asignada | High |
 | CVE | No aplicable |
 | Aviso de seguridad | Borrador privado en GitHub |
-| Estado de la corrección | Pendiente, Parte E |
+| Estado de la corrección | Corregida, Parte E, PR #14 |
 
 **Causa de la vulnerabilidad:** construcción de consultas SQL mediante interpolación directa de los datos de entrada, sin utilizar consultas parametrizadas.
 
@@ -275,7 +275,55 @@ Cálculo:
 
 ## Sesión 2 (Partes D a F)
 
-Pendiente
+### Parte D — Plan de aseguramiento de la calidad
+
+Se ha elaborado el Plan de ACS v0.1 a partir del diagnóstico
+inicial y de las características de ISO/IEC 25010:2023.
+
+Se han establecido requisitos medibles de seguridad, modularidad,
+capacidad para ser probado y analizabilidad.
+
+El umbral de complejidad ciclomática se establece en 10.
+
+Se ha documentado la decisión de adoptar una arquitectura
+de puertos y adaptadores mediante la ADR-0001.
+
+- [Plan de ACS](quality/PLAN-ACS.md)
+- [ADR-0001](adr/0001-puertos-y-adaptadores.md)
+- [PR #11](https://github.com/juanmi2109/reservasalud/pull/11)
+
+### Parte E — Red de seguridad
+
+Se ha construido una suite de 32 pruebas de caracterización,
+incluyendo particiones de equivalencia, valores límite y
+regresión de seguridad.
+
+La vulnerabilidad CWE-89 del historial se ha corregido
+mediante consultas SQL parametrizadas.
+
+La prueba de seguridad fallaba antes de la corrección
+y pasa después de aplicarla.
+
+- [PR #13](https://github.com/juanmi2109/reservasalud/pull/13)
+- [PR #14](https://github.com/juanmi2109/reservasalud/pull/14)
+- [E6](evidencias/lab2/E6_20261211T183001Z.txt)
+- [E7a](evidencias/lab2/E7a_20261211T181547Z.txt)
+- [E7b](evidencias/lab2/E7b_20261211T182954Z.txt)
+
+### Parte F — Revisión estructural
+
+La revisión propia ha identificado problemas relacionados
+con SRP, DIP y Long Method.
+
+Se ha realizado una revisión asistida por IA y una auditoría
+de sus observaciones, contrastándolas con el código.
+
+La separación de responsabilidades y la inversión de
+dependencias se han abordado posteriormente en la Parte G.
+
+- [Revisión estructural](revision-estructural.md)
+- [E8](evidencias/lab2/E8_revision-ia.md)
+- [PR #15](https://github.com/juanmi2109/reservasalud/pull/15)
 
 ## Sesión 3 (Partes G y H)
 
@@ -502,4 +550,149 @@ debe documentarse mediante una ADR y someterse a revisión.
 
 ## Sesión 4 (Partes I y J)
 
-Pendiente
+### Parte I — Implantación de los quality gates
+
+#### I.1 — G0: pre-commit
+
+Se ha configurado pre-commit con diez hooks para comprobar
+el formato, el estilo, los secretos y los contratos de arquitectura.
+
+Resultado de la ejecución completa: diez hooks superados.
+
+#### I.2 — G2: SonarQube Cloud
+
+Se ha desactivado el análisis automático de SonarQube Cloud
+para integrarlo en GitHub Actions con informes de cobertura.
+
+SONAR_TOKEN se almacena como secreto de GitHub Actions.
+
+La clave pública del proyecto provocó un falso positivo de
+Gitleaks. Se ha trasladado a la variable SONAR_PROJECT_KEY
+de GitHub Actions, sin desactivar ninguna regla de seguridad.
+
+#### I.3 — G1: integración continua
+
+Se ha configurado el workflow Calidad con cuatro checks:
+
+- G1: Build, estilo, arquitectura y pruebas.
+- G1: SAST mediante Semgrep.
+- G1: SCA mediante Trivy.
+- G2: SonarQube Cloud.
+
+Se ha incorporado una regla propia de Semgrep para prevenir
+la construcción insegura de consultas SQL.
+
+#### I.4 — Gestión de vulnerabilidades
+
+El primer pipeline del PR #20 ha fallado por cuatro
+vulnerabilidades altas de python-multipart y tres hallazgos
+de Semgrep en el adaptador SQL.
+
+Se ha eliminado python-multipart porque no era utilizada
+por la aplicación.
+
+Se ha documentado esta decisión mediante la ADR-0003.
+
+Las consultas del adaptador SQL se han expresado mediante
+literales fijos y parámetros con nombre.
+
+El segundo pipeline ha superado los cuatro checks.
+
+- [ADR-0003](adr/0003-eliminar-python-multipart.md)
+- [PR #20](https://github.com/juanmi2109/reservasalud/pull/20)
+- [E13a](evidencias/lab2/E13a_20261213T112933Z.txt)
+- [E13b](evidencias/lab2/E13b_20261213T114556Z.txt)
+
+#### Incidencia posterior a la fusión del PR #20
+
+El análisis de main ha detectado una vulnerabilidad bloqueante
+por credenciales predeterminadas de PostgreSQL en app.py.
+
+Se ha eliminado la URL predeterminada del código de aplicación.
+DATABASE_URL pasa a ser una variable de entorno obligatoria.
+
+La corrección ha superado 45 pruebas, los tres contratos de
+arquitectura, los diez hooks de pre-commit y los cuatro checks
+del pipeline del PR #21.
+
+El endpoint /salud devuelve HTTP 200.
+
+La configuración de desarrollo y pruebas conserva las
+credenciales de ejemplo propias del entorno de laboratorio.
+
+- [PR #21](https://github.com/juanmi2109/reservasalud/pull/21)
+
+El PR #21 ha sido aprobado por Samubrr y fusionado.
+La ejecución 49138717897 sobre main ha superado los cuatro checks.
+
+- [Pipeline de main](https://github.com/juanmi2109/reservasalud/actions/runs/49138717897)
+
+#### I.5 — G3: revisión y protección de main
+
+Se ha configurado CODEOWNERS con los propietarios del código.
+
+Ruleset 28508483 activo, sin excepciones, con una aprobación
+obligatoria, revisión de propietarios del código, resolución de
+conversaciones y cuatro checks obligatorios.
+
+La protección se ha verificado mediante el PR temporal #23.
+
+#### I.6 — Pruebas de fuego
+
+| Evidencia | Resultado |
+|---|---|
+| E12a | Gitleaks detecta un secreto sintético y bloquea la operación |
+| E12b | Import-linter detecta importaciones prohibidas |
+| E14a | Semgrep bloquea el análisis mediante la regla propia |
+| E14b | GitHub rechaza la fusión sin aprobación, código 1 |
+| E14c | BLOCKED y REVIEW_REQUIRED |
+
+El primer ejemplo sintético de Semgrep no produjo hallazgos.
+Se ajustó el ejemplo sin modificar la regla ni el pipeline.
+La segunda ejecución detectó la infracción.
+
+E14a conserva el código de salida de la consulta del pipeline,
+aunque el análisis de Semgrep terminó con código 1.
+
+Los PR temporales #22 y #23 se cerraron sin fusionar.
+
+- [PR #22](https://github.com/juanmi2109/reservasalud/pull/22)
+- [PR #23](https://github.com/juanmi2109/reservasalud/pull/23)
+- [Índice de evidencias](evidencias/lab2/INDICE.md)
+
+### Parte J — Revisión final y release
+
+#### J.1 — Métricas de la versión candidata
+
+| Métrica | Resultado |
+|---|---:|
+| Complejidad ciclomática máxima | 8 |
+| Umbral de complejidad | 10 |
+| Pruebas de caracterización | 32 |
+| Pruebas unitarias | 13 |
+| Pruebas totales superadas | 45 |
+| Cobertura local con ramas | 98 % |
+| Tiempo total con cobertura | 7,45 s |
+| Contratos de arquitectura cumplidos | 3 |
+| Contratos rotos | 0 |
+| Hooks de pre-commit superados | 10 |
+
+La complejidad máxima ha disminuido de 13 a 8, lo que supone
+una reducción del 38,46 %.
+
+La función con mayor complejidad es validar_solicitud().
+
+El verificador devuelve 31 OK y 1 FALTA, correspondiente
+exclusivamente a E15, que se genera después de publicar la Release.
+
+SonarQube Cloud confirma sobre main:
+
+- Ratio de deuda técnica: 0,0 %.
+- Deuda técnica: 0 minutos.
+- Calificación de mantenibilidad: A.
+- Problemas de mantenibilidad: 0.
+- Quality Gate superado.
+
+#### J.2 — Release v1.0.0
+
+Pendiente de publicación.
