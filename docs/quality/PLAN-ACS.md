@@ -79,7 +79,7 @@
 | Gestión de vulnerabilidades | R | C | A |
 | Aprobación del plan de ACS | R | C | A |
 
-**CODEOWNERS:** configurado en .github/CODEOWNERS. La protección definitiva mediante G3 está pendiente de verificación.
+**CODEOWNERS:** configurado en .github/CODEOWNERS. La protección mediante G3 está activa y verificada mediante E14b y E14c.
 
 ## 4. Objetivos de calidad (SLI, SLO y presupuesto de error) · Lab 5
 
@@ -122,10 +122,10 @@ Se priorizarán las pruebas unitarias aisladas y deterministas, manteniendo prue
 
 | Gate | Criterio | Umbral | Acción hard/soft | Responsable | Evidencia | Estado |
 |---|---|---|---|---|---|---|
-| G0 | Ruff, Gitleaks, import-linter y hooks básicos | Todos los hooks correctos | Hard | Autor | .pre-commit-config.yaml; E12 pendiente | Implantado |
-| G1 | Build, Ruff, arquitectura, pytest, Semgrep y Trivy | Pruebas en verde, 0 contratos rotos y sin hallazgos bloqueantes | Hard | Autor | calidad.yml; E13a y E13b | Implantado |
-| G2 | Quality Gate de SonarQube Cloud | Sonar way superado | Hard | Autor | E13b; check G2 | Implantado |
-| G3 | Revisión y protección de main | Una aprobación independiente y checks obligatorios en verde | Hard | Revisor | CODEOWNERS; E14 pendiente | En verificación |
+| G0 | Ruff, Gitleaks, import-linter y hooks básicos | Todos los hooks correctos | Hard | Autor | .pre-commit-config.yaml; E12a y E12b | Implantado |
+| G1 | Build, Ruff, arquitectura, pytest, Semgrep y Trivy | Pruebas en verde, 0 contratos rotos y sin hallazgos bloqueantes | Hard | Autor | calidad.yml; E13a, E13b y E14a | Implantado |
+| G2 | Quality Gate de SonarQube Cloud | Sonar way superado | Hard | Autor | E13b; PR #21; check G2 | Implantado |
+| G3 | Revisión y protección de main | Una aprobación independiente y checks obligatorios en verde | Hard | Revisor | CODEOWNERS; E14b y E14c | Implantado |
 | G4 | Según Tema 3 | | | | | Planificado, Lab 4 |
 | G5 | Según Tema 3 | | | | | Planificado, Lab 3 |
 | G6 | Según Tema 3 | | | | | Planificado, Lab 5 |
@@ -141,7 +141,7 @@ Se priorizarán las pruebas unitarias aisladas y deterministas, manteniendo prue
 | SCA | Dependabot | Activo |
 | SCA | Trivy | Implantado en G1 |
 | Detección de secretos | Gitleaks y pre-commit | Implantado en G0 |
-| Protección de ramas | GitHub Rulesets | Protección inicial activa; configuración definitiva pendiente de verificar |
+| Protección de ramas | GitHub Rulesets | Ruleset activo y verificado mediante E14b y E14c |
 | Gestión de vulnerabilidades | GitHub Security Advisories | Borrador privado creado |
 
 ### Plazos de corrección
@@ -186,7 +186,7 @@ Pendiente de completar en el Lab 5.
 | Security Issues | 7 | |
 | Security Hotspots | 0 | |
 | Deuda técnica (minutos) | 36 | |
-| Ratio de deuda técnica | 0,3 % | |
+| Ratio de deuda técnica | 0,3 % | 0,0 % |
 | Duplicación | 0,0 % | |
 | V(G) máxima | 13 | 8 |
 | V(G) de cancelar() / comprobar_cancelable() | 5 | 4 en la validación de dominio |

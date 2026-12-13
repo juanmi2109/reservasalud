@@ -622,19 +622,43 @@ credenciales de ejemplo propias del entorno de laboratorio.
 
 - [PR #21](https://github.com/juanmi2109/reservasalud/pull/21)
 
-Pendiente: aprobación, fusión y comprobación de SonarQube
-sobre main.
+El PR #21 ha sido aprobado por Samubrr y fusionado.
+La ejecución 49138717897 sobre main ha superado los cuatro checks.
+
+- [Pipeline de main](https://github.com/juanmi2109/reservasalud/actions/runs/49138717897)
 
 #### I.5 — G3: revisión y protección de main
 
 Se ha configurado CODEOWNERS con los propietarios del código.
 
-Pendiente de verificar la configuración definitiva del ruleset
-y la obligatoriedad de las aprobaciones.
+Ruleset 28508483 activo, sin excepciones, con una aprobación
+obligatoria, revisión de propietarios del código, resolución de
+conversaciones y cuatro checks obligatorios.
+
+La protección se ha verificado mediante el PR temporal #23.
 
 #### I.6 — Pruebas de fuego
 
-Pendientes las evidencias E12a, E12b, E14a, E14b y E14c.
+| Evidencia | Resultado |
+|---|---|
+| E12a | Gitleaks detecta un secreto sintético y bloquea la operación |
+| E12b | Import-linter detecta importaciones prohibidas |
+| E14a | Semgrep bloquea el análisis mediante la regla propia |
+| E14b | GitHub rechaza la fusión sin aprobación, código 1 |
+| E14c | BLOCKED y REVIEW_REQUIRED |
+
+El primer ejemplo sintético de Semgrep no produjo hallazgos.
+Se ajustó el ejemplo sin modificar la regla ni el pipeline.
+La segunda ejecución detectó la infracción.
+
+E14a conserva el código de salida de la consulta del pipeline,
+aunque el análisis de Semgrep terminó con código 1.
+
+Los PR temporales #22 y #23 se cerraron sin fusionar.
+
+- [PR #22](https://github.com/juanmi2109/reservasalud/pull/22)
+- [PR #23](https://github.com/juanmi2109/reservasalud/pull/23)
+- [Índice de evidencias](evidencias/lab2/INDICE.md)
 
 ### Parte J — Revisión final y release
 
@@ -658,8 +682,16 @@ una reducción del 38,46 %.
 
 La función con mayor complejidad es validar_solicitud().
 
-Pendiente de completar las métricas definitivas de SonarQube
-Cloud sobre main y ejecutar el verificador final.
+El verificador devuelve 31 OK y 1 FALTA, correspondiente
+exclusivamente a E15, que se genera después de publicar la Release.
+
+SonarQube Cloud confirma sobre main:
+
+- Ratio de deuda técnica: 0,0 %.
+- Deuda técnica: 0 minutos.
+- Calificación de mantenibilidad: A.
+- Problemas de mantenibilidad: 0.
+- Quality Gate superado.
 
 #### J.2 — Release v1.0.0
 
