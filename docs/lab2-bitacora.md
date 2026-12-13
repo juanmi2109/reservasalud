@@ -85,7 +85,7 @@ Comandos ejecutados:
 
 **Incidencias y resolución:**
 
-[Explicar el error de conexión con el motor de Docker y cómo se resolvió al abrir Docker Desktop.]
+Al principio WSL no podía conectarse al motor de Docker. El problema se resolvió al abrir Docker Desktop y volver a ejecutar los comandos de arranque. Después se pudo comprobar que PostgreSQL y Mailpit estaban funcionando.
 
 #### B.2 — Reserva, historial y SMS
 
@@ -122,11 +122,30 @@ Resultado comunicado: las tres pruebas superadas.
 
 **Reglas de negocio del método "reservar()":**
 
-[Enumerar las reglas identificadas, sus códigos HTTP y sus mensajes.]
+| Regla | HTTP si no se cumple | Mensaje |
+|---|---:|---|
+| Especialidad conocida | 422 | Especialidad desconocida |
+| Paciente y teléfono informados | 422 | Faltan datos del paciente |
+| Teléfono válido, con al menos 9 dígitos | 422 | Teléfono no válido |
+| Fecha válida | 422 | Fecha no válida |
+| La cita no puede estar en el pasado | 422 | No se puede reservar en el pasado |
+| La consulta abre de lunes a viernes | 422 | La consulta no abre en fin de semana |
+| Inicio en intervalos de 15 minutos | 422 | Las citas empiezan cada 15 minutos |
+| Inicio entre las 08:00 y las 19:30 | 422 | Fuera del horario de consulta |
+| Debe haber un profesional disponible | 409 | No hay profesionales libres |
+
+Si la reserva es correcta, se devuelve HTTP 201 y se envía una notificación. La duración es de 45 minutos para cardiología y 30 minutos para dermatología y medicina general.
 
 **Reglas de negocio del método "cancelar()":**
 
-[Enumerar las reglas identificadas, sus códigos HTTP y sus mensajes.]
+| Regla | HTTP si no se cumple | Mensaje |
+|---|---:|---|
+| La cita debe existir | 404 | La cita no existe |
+| La cita debe estar activa | 409 | La cita ya estaba cancelada |
+| La cita no puede haber pasado | 409 | La cita ya ha pasado |
+| Deben quedar al menos 24 horas | 409 | Solo se puede cancelar con 24 horas de antelación |
+
+Si se cumplen las condiciones, se cancela la cita, se envía una notificación y se devuelve HTTP 204.
 
 #### B.4 — Mapa de componentes
 
@@ -209,7 +228,7 @@ Resultados de complejidad ciclomática:
 
 **Riesgo asociado al bus factor:**
 
-[Explicación propia sobre la concentración del conocimiento en una sola persona.]
+Marta ha realizado el 80 % de los cambios del archivo más problemático. Esto indica que gran parte del conocimiento puede estar concentrado en una persona. Si deja el proyecto, al resto del equipo le puede costar entender y modificar el servicio. Las revisiones entre compañeros y la documentación ayudan a reducir este riesgo. El porcentaje de commits es un indicador, no una medida exacta del conocimiento.
 
 **Conventional Commits:**
 
@@ -242,7 +261,7 @@ Cálculo:
 
 **Interpretación del diagnóstico:**
 
-[Explicación propia sobre por qué una buena calificación de mantenibilidad no garantiza una buena arquitectura.]
+Aunque SonarQube da una A y un ratio de deuda del 0,3 %, el método reservar tiene una complejidad de 13 y depende directamente de la base de datos, las notificaciones y el reloj. Por eso cuesta probarlo y modificarlo de forma aislada. Una buena nota de mantenibilidad no significa que la arquitectura esté bien diseñada.
 
 [Evidencia E5 — Hotspots, bus factor y complejidad ciclomática](evidencias/lab2/E5_20261210T183736Z.txt)
 
@@ -267,7 +286,7 @@ Cálculo:
 
 **Resultado de la comprobación local:**
 
-[Anotar el resultado real de la prueba de C.5.]
+La revisión del código identificó la vulnerabilidad CWE-89. La prueba de regresión de la Parte E confirmó el problema antes de corregirlo (E7a) y pasó después de la corrección (E7b). No se conserva aquí el resultado exacto de la comprobación inicial de C.5. Se considera de severidad alta por el riesgo para la confidencialidad de los historiales, con un plazo de corrección de 7 días.
 
 **Medida correctiva prevista:** utilizar consultas SQL parametrizadas y verificar la corrección mediante pruebas de seguridad en la Parte E.
 
@@ -310,6 +329,27 @@ y pasa después de aplicarla.
 - [E7a](evidencias/lab2/E7a_20261211T181547Z.txt)
 - [E7b](evidencias/lab2/E7b_20261211T182954Z.txt)
 
+**Particiones de equivalencia y valores límite:**
+
+| Regla | Clase válida | Clase no válida |
+|---|---|---|
+| Especialidad | Especialidad conocida | Especialidad desconocida |
+| Teléfono | Número válido | Número demasiado corto o con caracteres no válidos |
+| Fecha | Fecha futura en día laborable | Fecha pasada o fin de semana |
+| Horario | Inicio dentro del horario | Inicio fuera del horario |
+| Disponibilidad | Profesional libre | Ningún profesional libre |
+| Cancelación | Cita activa con antelación suficiente | Cita inexistente, cancelada, pasada o con antelación insuficiente |
+
+| Límite | Valores de ejemplo | Resultado esperado |
+|---|---|---|
+| Longitud mínima del teléfono | 8 y 9 dígitos | Rechazado y aceptado |
+| Apertura | 07:45 y 08:00 | Rechazado y aceptado |
+| Último inicio | 19:30 y 19:45 | Aceptado y rechazado |
+| Intervalo de inicio | 10:00 y 10:01 | Aceptado y rechazado |
+| Antelación de cancelación | 23 h 59 min, 24 h, 24 h 1 min | Rechazado, aceptado, aceptado |
+
+Estos son ejemplos de diseño de pruebas según las reglas de negocio, suponiendo que las demás condiciones se cumplen. El resultado global de la suite de caracterización está registrado en E6.
+
 ### Parte F — Revisión estructural
 
 La revisión propia ha identificado problemas relacionados
@@ -317,6 +357,8 @@ con SRP, DIP y Long Method.
 
 Se ha realizado una revisión asistida por IA y una auditoría
 de sus observaciones, contrastándolas con el código.
+
+En mi revisión identifiqué tres problemas principales: SRP, DIP y Long Method. La revisión de IA aportó otros problemas, como la dependencia del reloj y el acoplamiento con HTTP. De sus nueve observaciones, ocho se clasificaron como correctas y una como discutible. Esto demuestra que la IA puede ayudar a encontrar problemas, pero hay que contrastar sus comentarios con el código.
 
 La separación de responsabilidades y la inversión de
 dependencias se han abordado posteriormente en la Parte G.
@@ -349,6 +391,14 @@ servicio_citas.py.
 - [ADR-0001](adr/0001-puertos-y-adaptadores.md)
 - [PR de refactorización #17](https://github.com/juanmi2109/reservasalud/pull/17)
 - [Evidencia E9](evidencias/lab2/E9_20261212T163938Z.txt)
+
+**Puertos del dominio:**
+
+- RepositorioCitas: permite guardar y consultar citas sin depender directamente de PostgreSQL.
+- Notificador: permite enviar avisos sin depender directamente de SMTP.
+- Reloj: permite obtener la fecha y hora sin depender directamente del reloj del sistema.
+
+El puerto Reloj es importante porque las reglas de reserva y cancelación dependen del tiempo. Con un reloj fijo podemos repetir una prueba y obtener el mismo resultado. Los casos de uso dependen de los puertos y no de las implementaciones concretas, aplicando DIP.
 
 #### G.7 — Pruebas unitarias con dobles
 
@@ -523,11 +573,7 @@ detecta estas infracciones indirectas.
 El plan de ACS establece que no debe haber contratos de
 arquitectura rotos en main.
 
-Los tres contratos se cumplen en la rama de trabajo.
-Su cumplimiento en main se verificará después de fusionar el PR.
-
-La integración automática en pre-commit y en el pipeline
-se realizará en la Parte I.
+Los tres contratos se cumplieron en la rama de trabajo y posteriormente se verificaron en main. En la Parte I se integraron en pre-commit y en el pipeline.
 
 **Evidencias:**
 
@@ -602,6 +648,10 @@ El segundo pipeline ha superado los cuatro checks.
 - [PR #20](https://github.com/juanmi2109/reservasalud/pull/20)
 - [E13a](evidencias/lab2/E13a_20261213T112933Z.txt)
 - [E13b](evidencias/lab2/E13b_20261213T114556Z.txt)
+
+**Diferencia entre Dependabot y Trivy:**
+
+Dependabot vigila las dependencias del repositorio y puede proponer actualizaciones mediante PR. Trivy analiza las dependencias durante el pipeline y bloquea el check cuando encuentra vulnerabilidades que superan el umbral configurado. Son complementarios: uno ayuda a detectar y actualizar dependencias y el otro evita que determinados problemas lleguen a main.
 
 #### Incidencia posterior a la fusión del PR #20
 
