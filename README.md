@@ -17,6 +17,19 @@ make arrancar      # todo, con la API en http://localhost:18000/docs
 
 Mailpit muestra los «SMS» enviados en <http://localhost:18025>.
 
+### Configuración de la conexión
+
+La aplicación requiere la variable de entorno `DATABASE_URL`.
+Docker Compose proporciona esta configuración automáticamente
+para el entorno local de prácticas.
+
+Si se ejecuta la API directamente, debe configurarse esta variable
+antes del arranque. No existen credenciales predeterminadas en
+el código de la aplicación.
+
+Las credenciales del entorno de prácticas no deben reutilizarse
+en producción.
+
 ## API
 
 | Método | Ruta | Qué hace |
